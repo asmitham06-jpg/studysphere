@@ -3,63 +3,64 @@ import axios from "axios";
 import { useNavigate } from "react-router-dom";
 
 export default function Register() {
-  const nav = useNavigate();
+  const navigate = useNavigate();
 
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
 
-  const registerUser = async () => {
+  const handleRegister = async () => {
     try {
       const res = await axios.post(
         "http://127.0.0.1:8000/myapp/register/",
         {
-          name,
-          email,
-          password,
+          name: name,
+          email: email,
+          password: password,
         }
       );
 
-      alert(res.data.message);
-      nav("/login");
+      alert(res.data.message || "Registered Successfully ✔");
+      navigate("/login");
+
     } catch (err) {
-      console.log(err);
-      alert("Registration Failed");
+      console.log(err.response?.data);
+      alert("Registration Failed ❌ Check console for error");
     }
   };
 
   return (
     <div className="form-container">
       <div className="form-box">
+
         <h2>Register</h2>
 
         <input
-          type="text"
           placeholder="Name"
-          className="input"
           value={name}
           onChange={(e) => setName(e.target.value)}
+          className="input"
         />
 
         <input
-          type="email"
           placeholder="Email"
-          className="input"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
+          className="input"
         />
 
         <input
-          type="password"
           placeholder="Password"
-          className="input"
+          type="password"
           value={password}
           onChange={(e) => setPassword(e.target.value)}
+          className="input"
         />
 
-        <button className="btn-submit" onClick={registerUser}>
-          Create Account
+        <button className="btn-submit" onClick={handleRegister}>
+          Register
         </button>
+
       </div>
     </div>
   );

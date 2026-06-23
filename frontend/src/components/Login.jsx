@@ -3,56 +3,58 @@ import axios from "axios";
 import { useNavigate } from "react-router-dom";
 
 export default function Login() {
-  const nav = useNavigate();
+  const navigate = useNavigate();
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
 
-  const loginUser = async () => {
+  const handleLogin = async () => {
     try {
       const res = await axios.post(
         "http://127.0.0.1:8000/myapp/login/",
         {
-          email,
-          password,
+          email: email,
+          password: password,
         }
       );
 
-      localStorage.setItem("username", res.data.name);
+      alert(res.data.message || "Login Successful ✔");
 
-      alert(res.data.message);
+      localStorage.setItem("email", email);
 
-      nav("/dashboard");
-      
+      navigate("/dashboard");
+
     } catch (err) {
-      alert("Invalid Email or Password");
+      console.log(err.response?.data);
+      alert("Invalid Email or Password ❌");
     }
   };
 
   return (
     <div className="form-container">
       <div className="form-box">
+
         <h2>Login</h2>
 
         <input
-          type="email"
           placeholder="Email"
-          className="input"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
+          className="input"
         />
 
         <input
-          type="password"
           placeholder="Password"
-          className="input"
+          type="password"
           value={password}
           onChange={(e) => setPassword(e.target.value)}
+          className="input"
         />
 
-        <button className="btn-submit" onClick={loginUser}>
+        <button className="btn-submit" onClick={handleLogin}>
           Login
         </button>
+
       </div>
     </div>
   );
